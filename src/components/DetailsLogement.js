@@ -1,7 +1,8 @@
+import Link from 'next/link'; // 1. لازم نزيدو الـ import هذا
+
 export default function DetailsLogement({ logement }) {
   return (
     <div className="max-w-3xl mx-auto">
-
       <img
         src={logement.image}
         alt={logement.nom}
@@ -24,9 +25,12 @@ export default function DetailsLogement({ logement }) {
         Catégorie : {logement.categorie}
       </p>
 
-      <button className="mt-6 bg-orange-500 text-white px-6 py-3 rounded">
-        Réserver
-      </button>
+      {/* 2. نغلفو البوتون بـ Link */}
+      <Link href="/inscription">
+        <button className="mt-6 bg-orange-500 text-white px-6 py-3 rounded hover:bg-orange-600 transition">
+          Réserver
+        </button>
+      </Link>
 
     </div>
   );
